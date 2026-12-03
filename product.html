@@ -1,0 +1,465 @@
+<!-- Darulang - Product Detail & AI Authenticity Check -->
+<!DOCTYPE html>
+
+<html lang="en"><head><title>Product | Darulang</title><link rel="icon" href="logo.png"><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;min-height:100%;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-container-high": "#e2ebdc", "on-secondary": "#ffffff", "secondary-fixed-dim": "#d9bde3", "on-secondary-container": "#715a7b", "background": "#f3fced", "surface-container-highest": "#dce5d7", "on-surface": "#161e15", "on-background": "#161e15", "on-tertiary-container": "#d1dace", "on-primary": "#ffffff", "primary-fixed": "#ceeac9", "error": "#ba1a1a", "tertiary-fixed": "#dce5d9", "outline-variant": "#c3c8bf", "primary-fixed-dim": "#b2ceae", "surface-dim": "#d4ddce", "on-tertiary-fixed-variant": "#404940", "secondary-fixed": "#f5d9ff", "error-container": "#ffdad6", "on-error": "#ffffff", "on-tertiary-fixed": "#151d16", "on-primary-fixed-variant": "#344d34", "tertiary-container": "#576057", "on-error-container": "#93000a", "on-secondary-fixed": "#261430", "primary-container": "#4b644a", "on-tertiary": "#ffffff", "surface-variant": "#dce5d7", "surface": "#f3fced", "on-primary-container": "#c3dfbf", "primary": "#344c34", "surface-container-low": "#edf6e8", "outline": "#737971", "inverse-surface": "#2a3329", "tertiary": "#404840", "tertiary-fixed-dim": "#c0c9bd", "secondary-container": "#f3d6fd", "surface-tint": "#4c654b", "inverse-on-surface": "#eaf4e5", "surface-bright": "#f3fced", "on-secondary-fixed-variant": "#543f5e", "inverse-primary": "#b2ceae", "secondary": "#6d5677", "on-primary-fixed": "#09200c", "on-surface-variant": "#434841", "surface-container-lowest": "#ffffff", "surface-container": "#e8f1e2" }, "borderRadius": { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, "spacing": { "space-lg": "1.5rem", "space-xl": "2.5rem", "margin": "1rem", "margin-tablet": "2rem", "space-sm": "0.5rem", "margin-desktop": "3rem", "gutter-desktop": "1.5rem", "space-xs": "0.25rem", "space-md": "1rem", "gutter": "1rem" }, "fontFamily": { "body-sm": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "label-sm": ["Space Grotesk"], "display-lg-mobile": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "label-md": ["Space Grotesk"], "headline-sm": ["Plus Jakarta Sans"], "label-lg": ["Space Grotesk"], "display-lg": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"] }, "fontSize": { "body-sm": ["12px", {"lineHeight": "18px", "letterSpacing": "0.005em", "fontWeight": "400"}], "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "400"}], "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "600"}], "display-lg-mobile": ["34px", {"lineHeight": "40px", "letterSpacing": "-0.025em", "fontWeight": "800"}], "headline-lg": ["32px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}], "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600"}], "headline-sm": ["18px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600"}], "label-lg": ["14px", {"lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "700"}], "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "800"}], "headline-md": ["22px", {"lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "700"}] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface-container-lowest/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs"><button aria-label="Go back" class="w-11 h-11 -ml-2 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container transition-all active:scale-95" onclick="history.length>1?history.back():location.href='index.html'" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><div class="flex flex-col"><span class="font-label-md text-label-md text-primary tracking-wider uppercase">Darulang</span><h1 class="font-headline-sm text-headline-sm text-on-surface leading-none capitalize truncate max-w-[190px]">Product Detail</h1></div></div><div class="flex items-center gap-space-xs"><button aria-label="Share piece" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" type="button"><span class="material-symbols-outlined text-[22px]">share</span></button><button aria-label="Bookmark or wishlist" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-secondary hover:bg-secondary-container/20 transition-all" type="button"><span class="material-symbols-outlined text-[22px]">bookmark_border</span></button></div></div></header><main class="flex flex-col relative w-full pt-16 pb-28 bg-surface min-h-screen"><div class="flex flex-col w-full pb-8">
+<!-- Interactive Product Gallery Section -->
+<section class="relative w-full px-margin pt-space-xs">
+<div class="relative w-full aspect-[4/5] rounded-lg overflow-hidden bg-surface-container-low shadow-sm">
+<!-- Main Visual Viewport with Transition Support -->
+<div class="w-full h-full relative" id="gallery-viewport">
+<img class="w-full h-full object-cover transition-opacity duration-300" data-alt="High-resolution flat-lay of a curated vintage washed indigo selvedge denim Type-II jacket laid on natural concrete background. Natural directional gallery lighting highlights the subtle sun-faded patina, boxy cut, twin chest pleated pockets, and authentic copper hardware." id="main-product-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCr6ggY0nj1U9mjTpKy-qd9aHNc63XnisAjmo5u_NI6W5LzTIEX99swjZW-lIKkehFKNk6DlMqOFK3mRx78vs0tf6EG6pnOVsE2xxuXenXLPw3_QY_QwmJCWG-5vxKt-E5t2uw1MKst_fDIHHjTuL_5kBFdczdpbShA_rDUvZBHoA1fJhkpAqwJ44ETN9_4kI9VxsUOfpZjxj7wQUlLDaGG5LN_6n5Ih44wP2sGOb7R"/>
+</div>
+<!-- Floating Condition Pill Badge -->
+<div class="absolute top-3 left-3 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-lowest/95 backdrop-blur-md shadow-sm">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Condition: 9.0/10 · Near Mint</span>
+</div>
+<!-- Singapore Ready Stock Quick Tag -->
+<div class="absolute top-3 right-3 flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-secondary">local_shipping</span>
+<span class="font-label-sm text-label-sm text-on-surface">Delivery in Singapore</span>
+</div>
+<!-- Carousel Pagination Indicator -->
+<div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3 py-1 rounded-full bg-inverse-surface/60 backdrop-blur-md">
+<span class="w-2 h-2 rounded-full bg-surface-container-lowest transition-all" id="dot-0"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-surface-container-lowest/40 transition-all" id="dot-1"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-surface-container-lowest/40 transition-all" id="dot-2"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-surface-container-lowest/40 transition-all" id="dot-3"></span>
+</div>
+</div>
+<!-- Thumbnails Gallery Strip (Macro Texture + Care Details) -->
+<div class="flex items-center gap-2 mt-3 overflow-x-auto pb-1" id="thumb-strip">
+<button aria-label="Front silhouette view" class="thumb-btn relative flex-shrink-0 w-16 h-16 rounded overflow-hidden bg-surface-container-low shadow-sm" onclick="switchPhoto(0, 'High-resolution flat-lay of a curated vintage washed indigo selvedge denim Type-II jacket laid on natural concrete background.')">
+<img class="w-full h-full object-cover" data-alt="Front view of the heavy washed denim jacket showing boxy silhouette and authentic wear patterns." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHPoPBSxEPMBIQNix3E-OXJjj-CkgcdImLoCU9FQxUjpiXHDLzTL2cU94YUONRGW3y4Y4WeBTo8EEaAHPOU_vlKAb7IU77wuwMd1YFFe1jxMlV0M_JLkiPy6D4L3V-pvwXYEIz58f5YLRG6KGSYdfzs_YGbxZ9Gy9Ids2hS7h0mao2My3DrHicvL_1sfLPVtL3Zl3-okiCw1XTD2CJbCvFh1EKtcpu9jNKre03VkYn"/>
+</button>
+<button aria-label="Button hardware close-up" class="thumb-btn relative flex-shrink-0 w-16 h-16 rounded overflow-hidden bg-surface-container-low opacity-70 hover:opacity-100 transition-opacity" onclick="switchPhoto(1, 'Extreme macro close-up of selvedge denim copper shank button with embossed archive radial design and natural oxidized greenish rim patina.')">
+<img class="w-full h-full object-cover" data-alt="Macro close-up of selvedge denim copper shank button with embossed archive radial design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABGfsFupfS4HL6wcPfi8ZhSTJ8NngnPbqzpONJouPKvWP-XvSTTd9Ntx4SJWhfuD8oSKCPaZGyw-HnZ2xBEJQOnb5bFA6xrM76ZKqhfmMBYOHAluioK8Dpp6LYKD0QBzWTvgEey8lZaFPIeVZp4zg4iDDbqpuIYJ3rb3brzfQqzuB7oA83v8w90DuAnQs2II0aYTLAXRWFZPHhgC1yBS9JyuRiGd-6jXCQ2kGXpl8z"/>
+</button>
+<button aria-label="Woven label macro view" class="thumb-btn relative flex-shrink-0 w-16 h-16 rounded overflow-hidden bg-surface-container-low opacity-70 hover:opacity-100 transition-opacity" onclick="switchPhoto(2, 'Detailed macro photograph of vintage woven woven neck label showing crisp serial typography, dense stitch hem, and authentic fabric composition badge.')">
+<img class="w-full h-full object-cover" data-alt="Detailed macro view of vintage woven neck label with crisp archive serial typography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuiXjOJT-msOtmg52sqNVJ-vSRZZUZEhKIXBX9k-PoiUbx23ZFj6OaWgGsPEmBPXgzf-7u981PMA89eq27pKmNefE51Or21rBdOKwxd5tSnmK3DgIVgUTHdiSptnjCXv665qXmvDx2Ael5VmJbdUERj4a35zaqe4N2jEyVBmqdIbSxTkyRAHAqj4U6DbsGq8GCnI6XoDOPZW6qVnFfJSHv2rPtIzprVpGdSQ8E-Iq8"/>
+</button>
+<button aria-label="Selvedge seam detail" class="thumb-btn relative flex-shrink-0 w-16 h-16 rounded overflow-hidden bg-surface-container-low opacity-70 hover:opacity-100 transition-opacity" onclick="switchPhoto(3, 'Macro view of the internal selvedge edge pink id ticker tape and neat double-chain stitching on 14.5oz ring-spun denim.')">
+<img class="w-full h-full object-cover" data-alt="Internal selvedge edge pink ID ticker tape and heavy stitch finish on raw hem denim." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBC2QVD0ulfyYkxX9YTHYErZfPHxtHI9ewXKwKwOJqrM9E3IQ437c5sRtdPuXAWA-R1ffC8NygI7fNNTqNfH8I68BQVP_kenivq4wccjH5Hp6TcEck1RvxQi43BBRvLRZsRkIT-Y-25dDuOsQYMnyyoTdPQqEyQ-78tFqkzf6er-pGZBoA7z4Ub4tNs3NGzOzO3L_L2K9aulP5Z6-V6F8Zn0pbQso9XTwS643fsJR98"/>
+</button>
+</div>
+</section>
+<!-- Title, Ethos Tagline & Multi-Tier Pricing Block -->
+<section class="px-margin mt-space-md flex flex-col gap-2">
+<!-- Brand Ethos Pill -->
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-primary tracking-widest uppercase">Curated preloved</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-label-sm text-label-sm text-secondary uppercase">Sample listing</span>
+</div>
+<!-- Product Title -->
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tracking-tight">
+      [Vintage Washed Selvedge Type-II Jacket]
+    </h2>
+<!-- Operational Verification Badges -->
+<div class="flex flex-wrap items-center gap-1.5 mt-1">
+<span class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface">
+<span class="material-symbols-outlined text-[13px] text-primary" style="font-variation-settings: 'FILL' 1;">eco</span>
+<span class="font-label-sm text-label-sm">Dry Cleaned &amp; Sanitized</span>
+</span>
+<span class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container/40 text-on-secondary-container">
+<span class="material-symbols-outlined text-[13px] text-secondary">sync_alt</span>
+<span class="font-label-sm text-label-sm">Buy / Rent / Trade-in Ready</span>
+</span>
+</div>
+<!-- Dynamic Pricing Card Grid -->
+<div class="grid grid-cols-3 gap-2 mt-3 p-3 rounded-lg bg-surface-container-lowest shadow-sm">
+<!-- Buy Outright -->
+<div class="flex flex-col p-2.5 rounded bg-surface-container-low text-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Buy Outright</span>
+<span class="font-headline-sm text-headline-sm text-primary mt-1">S$ 148</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[11px] mt-0.5">Free SG delivery</span>
+</div>
+<!-- Rent Weekend -->
+<div class="flex flex-col p-2.5 rounded bg-secondary-container/30 text-center">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-bold">Rent 7-Day</span>
+<span class="font-headline-sm text-headline-sm text-secondary mt-1">S$ 24</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[11px] mt-0.5">Dry-clean included</span>
+</div>
+<!-- Trade-In Value -->
+<div class="flex flex-col p-2.5 rounded bg-surface-container-low text-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Est. Trade-In</span>
+<span class="font-headline-sm text-headline-sm text-on-surface mt-1">S$ 150</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[11px] mt-0.5">In Darulang credit</span>
+</div>
+</div>
+</section>
+<!-- FEATURE 1: DARULANG AI AUTHENTICITY SCAN (Flagship Differentiator) -->
+<section class="px-margin mt-space-lg">
+<div class="p-space-md rounded-lg bg-surface-container-lowest shadow-sm relative overflow-hidden">
+<!-- Background Ambient Glow Ring -->
+<div class="absolute -right-12 -top-12 w-36 h-36 rounded-full bg-primary/5 pointer-events-none"></div>
+<!-- Header with Shield & Score -->
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md text-primary tracking-wide uppercase">Darulang AI Protocol</span>
+<span class="px-1.5 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-[9px]">v4.8</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface leading-tight">AI Photo Check Result</h3>
+</div>
+</div>
+<!-- 99.4% Match Meter -->
+<div class="flex flex-col items-end">
+<span class="font-headline-md text-headline-md text-primary leading-none">Sample result</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant text-[10px]">Sample only</span>
+</div>
+</div>
+<!-- Micro Diagnostic Checklist Grid -->
+<div class="mt-4 flex flex-col gap-2.5">
+<!-- Metric 1: Stitch Density -->
+<div class="flex items-start gap-2.5 p-2 rounded bg-surface-container-low/60">
+<span class="material-symbols-outlined text-primary text-[18px] mt-0.5">check_circle</span>
+<div class="flex flex-col flex-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface uppercase">Stitch Density &amp; Lock Tension</span>
+<span class="font-label-sm text-label-sm text-primary">Sample check</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-[11px] leading-tight mt-0.5">
+              Example: stitching looks consistent with a genuine piece.</p>
+</div>
+</div>
+<!-- Metric 2: Hardware & Rivets -->
+<div class="flex items-start gap-2.5 p-2 rounded bg-surface-container-low/60">
+<span class="material-symbols-outlined text-primary text-[18px] mt-0.5">check_circle</span>
+<div class="flex flex-col flex-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface uppercase">Hardware &amp; Copper Rivets</span>
+<span class="font-label-sm text-label-sm text-primary">Sample check</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-[11px] leading-tight mt-0.5">
+              Example: hardware looks consistent with a genuine piece.</p>
+</div>
+</div>
+<!-- Metric 3: Typography & Serial Check -->
+<div class="flex items-start gap-2.5 p-2 rounded bg-surface-container-low/60">
+<span class="material-symbols-outlined text-primary text-[18px] mt-0.5">check_circle</span>
+<div class="flex flex-col flex-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface uppercase">Archive Label Typography</span>
+<span class="font-label-sm text-label-sm text-primary">Sample check</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-[11px] leading-tight mt-0.5">
+              Example: label typeface looks consistent with a genuine piece.</p>
+</div>
+</div>
+<!-- Metric 4: Fabric Weave & Weight -->
+<div class="flex items-start gap-2.5 p-2 rounded bg-surface-container-low/60">
+<span class="material-symbols-outlined text-primary text-[18px] mt-0.5">check_circle</span>
+<div class="flex flex-col flex-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface uppercase">Fabric Weight &amp; Weave</span>
+<span class="font-label-sm text-label-sm text-primary">Sample check</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-[11px] leading-tight mt-0.5">
+              Example: fabric looks consistent with a genuine piece.</p>
+</div>
+</div>
+</div>
+<!-- Expandable Interactive Certificate Accordion -->
+<div class="mt-3 pt-2">
+<button class="w-full flex items-center justify-between py-2 text-left font-label-md text-label-md text-secondary" id="cert-toggle-btn" onclick="toggleCertificate()" type="button">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+            View AI Check Details</span>
+<span class="material-symbols-outlined text-[20px] transition-transform" id="cert-icon">expand_more</span>
+</button>
+<div class="hidden mt-2 p-3 rounded bg-surface-container text-on-surface text-[12px] flex-col gap-1.5" id="cert-content">
+<div class="flex justify-between items-center font-label-sm text-[10px] text-on-surface-variant">
+<span>Sample check ID: [sample]</span>
+<span>[sample]</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed">
+            This is a sample result for the prototype. The AI photo check helps you decide, but it is not a 100% guarantee.</p>
+</div>
+</div>
+<!-- Full Refund Guarantee Reassurance Banner -->
+<div class="mt-3 flex items-center gap-2 p-2.5 rounded bg-primary-fixed/30 text-on-primary-fixed-variant">
+<span class="material-symbols-outlined text-primary text-[18px]">shield_with_heart</span>
+<span class="font-body-sm text-body-sm text-[11px] leading-tight">
+<strong>Refund Policy:</strong> If the item is not as described or looks counterfeit, you can request a refund within 7 days. Contact support with your order number and photos.</span>
+</div>
+</div>
+</section>
+<!-- FEATURE 2: STANDARDIZED SIZING GUIDE (Solves Carousell's Guesswork) -->
+<section class="px-margin mt-space-lg">
+<div class="p-space-md rounded-lg bg-surface-container-lowest shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-md text-label-md text-primary uppercase tracking-wide">Precise Tailor Metrics</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Exact Hand-Measured Sizing</h3>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+          Tag: L (Vintage)
+        </span>
+</div>
+<!-- Unit Switcher Tabs (CM vs INCH) -->
+<div class="flex p-0.5 rounded-full bg-surface-container-low self-start">
+<button class="px-3 py-1 rounded-full font-label-sm text-label-sm bg-primary text-on-primary shadow-sm transition-all" id="unit-cm-btn" onclick="setMeasurementUnit('cm')" type="button">CM</button>
+<button class="px-3 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all" id="unit-in-btn" onclick="setMeasurementUnit('in')" type="button">INCHES</button>
+</div>
+<!-- Dimension Metrics Grid -->
+<div class="grid grid-cols-2 gap-2 mt-1">
+<!-- Pit to Pit -->
+<div class="p-3 rounded bg-surface-container-low flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Pit-to-Pit (Chest)</span>
+<span class="font-headline-sm text-headline-sm text-on-surface mt-0.5" id="val-ptp">58 cm</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[11px]">Roomy boxy drape</span>
+</div>
+<!-- Length -->
+<div class="p-3 rounded bg-surface-container-low flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Collar to Hem</span>
+<span class="font-headline-sm text-headline-sm text-on-surface mt-0.5" id="val-len">66 cm</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[11px]">Modern cropped waist</span>
+</div>
+<!-- Shoulder to Shoulder -->
+<div class="p-3 rounded bg-surface-container-low flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Shoulder Width</span>
+<span class="font-headline-sm text-headline-sm text-on-surface mt-0.5" id="val-shd">52 cm</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[11px]">Slight dropped shoulder</span>
+</div>
+<!-- Sleeve Length -->
+<div class="p-3 rounded bg-surface-container-low flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Sleeve Outseam</span>
+<span class="font-headline-sm text-headline-sm text-on-surface mt-0.5" id="val-slv">63 cm</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[11px]">Stacking cuff length</span>
+</div>
+</div>
+<!-- Visual Silhouette Diagram Schematic (Inline Clean SVG) -->
+<div class="relative w-full h-32 rounded bg-surface-container-low flex items-center justify-center p-3 overflow-hidden">
+<svg class="w-full h-full max-w-[240px] text-primary" fill="none" viewbox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+<!-- Jacket Outline Schematic -->
+<path d="M70 20 L50 35 L20 60 L35 75 L55 52 L55 105 L145 105 L145 52 L165 75 L180 60 L150 35 L130 20 L100 28 Z" fill="none" opacity="0.35" stroke="#344c34" stroke-linejoin="round" stroke-width="1.75"></path>
+<!-- Pit-to-Pit Dimension Line -->
+<line stroke="#6d5677" stroke-dasharray="3 3" stroke-width="2" x1="55" x2="145" y1="55" y2="55"></line>
+<circle cx="55" cy="55" fill="#6d5677" r="2.5"></circle>
+<circle cx="145" cy="55" fill="#6d5677" r="2.5"></circle>
+<text fill="#6d5677" font-family="'Space Grotesk'" font-size="9" font-weight="bold" text-anchor="middle" x="100" y="50">CHEST: 58CM</text>
+<!-- Length Dimension Line -->
+<line stroke="#344c34" stroke-dasharray="3 3" stroke-width="2" x1="100" x2="100" y1="28" y2="105"></line>
+<circle cx="100" cy="28" fill="#344c34" r="2.5"></circle>
+<circle cx="100" cy="105" fill="#344c34" r="2.5"></circle>
+<text fill="#344c34" font-family="'Space Grotesk'" font-size="9" font-weight="bold" text-anchor="middle" x="118" y="78">66CM</text>
+</svg>
+</div>
+<!-- Model Frame Recommendation Pill -->
+<div class="flex items-center gap-2.5 p-3 rounded bg-surface-container">
+<span class="material-symbols-outlined text-secondary text-[20px]">straighten</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-bold">Fit Recommendation</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[12px]">
+            Fits like an <strong>oversized Medium</strong> or <strong>relaxed Large</strong> on frames between <strong>170cm – 178cm</strong>.
+          </span>
+</div>
+</div>
+</div>
+</section>
+<!-- FEATURE 3: AI STYLIST & OUTFIT PAIRINGS -->
+<section class="px-margin mt-space-lg">
+<div class="p-space-md rounded-lg bg-surface-container-lowest shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-md text-label-md text-secondary uppercase tracking-wide">Complete The Rotation</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Curated by Darulang AI Stylist</h3>
+</div>
+<span class="material-symbols-outlined text-secondary text-[22px]">auto_awesome</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        Outfit pairings suggested by the Darulang AI stylist using colour and styling tips.</p>
+<!-- Outfit Matching Pieces Carousel / Grid -->
+<div class="grid grid-cols-2 gap-3 mt-1">
+<!-- Pairing Card 1 -->
+<div class="flex flex-col rounded bg-surface-container-low overflow-hidden group">
+<div class="relative w-full aspect-[4/5] bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Minimalist wide-leg pleated Japanese selvedge chino trousers in olive drab khaki laid flat on studio surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkjv7rHf1n2wRv1WGUtoTaXmE8WJ1Ip3cxeBKh_NNJY4jIdit5U8S-SPEi81j0I7B5AO8limLCjkBcMK64kGFneU7lKJkqvS6tB__2P7q4DJ97qG_8YPSXTzm6TlmOOI_JfozK6HcCIiDabxUAL5yilHCXc02h2-Jw4F3dXzJvyJDCMUejcl7nZt1vagIopGNklUbF3lQzApwQxTi5Y0UtzC7cufVkYIOgEr_GHOqB"/>
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-surface-container-lowest/90 font-label-sm text-[9px] text-on-surface">Rent S$ 18</span>
+</div>
+<div class="p-2.5 flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant text-[10px] uppercase">[Japanese Olive Chino]</span>
+<span class="font-headline-sm text-[13px] text-on-surface leading-tight mt-0.5">Wide-Leg Pleated Pant</span>
+<span class="font-label-md text-label-md text-primary mt-1">S$ 89 · Buy</span>
+</div>
+</div>
+<!-- Pairing Card 2 -->
+<div class="flex flex-col rounded bg-surface-container-low overflow-hidden group">
+<div class="relative w-full aspect-[4/5] bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Vintage cream suede low-profile minimalist sneaker flat lay on clean neutral backdrop showing authentic rubber gum sole." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkMl8Fu_sQHzbnluLYbwnnPtJiQpxLUAVTWzVhV5TtbxvPrxKP0knwEYH8M20CNgiqk1Tx7DR9xi0jc8fKZryKfTJpabgN-PkNb-DOT_SlTKKViz7B0mz8kL0YwtyaE_16mzkGu295056YhJQGmKbgl0f2ku7DfecqKBKM7jnCryDfJ2KOxijXzGv5JmnvvjH7-4Alm4k2SmIxOtdA4uJq7G45sLYDqmsIjQss3vlm"/>
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-surface-container-lowest/90 font-label-sm text-[9px] text-on-surface">Rent S$ 22</span>
+</div>
+<div class="p-2.5 flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant text-[10px] uppercase">[Archive Suede Sneaker]</span>
+<span class="font-headline-sm text-[13px] text-on-surface leading-tight mt-0.5">Retro Cream Low-Top</span>
+<span class="font-label-md text-label-md text-primary mt-1">S$ 115 · Buy</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FEATURE 4: GARMENT PROVENANCE & CIRCULAR IMPACT -->
+<section class="px-margin mt-space-lg">
+<div class="p-space-md rounded-lg bg-surface-container-lowest shadow-sm flex flex-col gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">history_edu</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Garment Provenance &amp; Eco-Impact</h3>
+</div>
+<!-- Provenance Timeline / Story -->
+<div class="p-3 rounded bg-surface-container-low flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-primary uppercase">Collector's Travelogue</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sample item story</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed">
+          "Sourced at a curated vintage garage in Shimokitazawa in late 2022. Gently worn 4 times during Singapore cooler months. Stored in climate-controlled cedar closet and dry cleaned."
+        </p>
+</div>
+<!-- Circular Metric Stats Strip -->
+<div class="grid grid-cols-2 gap-2 mt-1">
+<div class="p-2.5 rounded bg-primary-fixed/20 flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[24px]">water_drop</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary leading-none">[sample]</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[11px] mt-0.5">Water Diverted</span>
+</div>
+</div>
+<div class="p-2.5 rounded bg-secondary-container/40 flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[24px]">co2</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-secondary leading-none">[sample]</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[11px] mt-0.5">CO2e estimate (sample)</span>
+</div>
+</div>
+</div>
+<!-- Tagline Ethos Footnote -->
+<div class="text-center pt-2">
+<p class="font-label-sm text-label-sm text-outline tracking-widest uppercase">
+          Re-duce · Re-use · Re-cycle · Re-wear · Re-peat
+        </p>
+</div>
+</div>
+</section>
+<!-- STICKY BOTTOM CONVERSION BAR -->
+<aside class="fixed bottom-0 left-0 right-0 z-40 bg-surface-container-lowest/95 backdrop-blur-xl border-t-0 p-3 pb-safe shadow-[0_-4px_20px_rgba(26,34,25,0.06)]">
+<div class="max-w-md mx-auto flex items-center gap-2">
+<!-- Rent / Trade Quick Action Button -->
+<button class="flex-1 h-12 rounded-full bg-surface-container flex items-center justify-center gap-1.5 text-on-surface active:scale-95 transition-all" onclick="handleRentClick()" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary">calendar_today</span>
+<span class="font-label-lg text-label-lg">Rent · S$ 24</span>
+</button>
+<!-- Primary Outright Purchase CTA with Instant Checkout -->
+<button class="flex-[1.4] h-12 rounded-full bg-primary flex items-center justify-center gap-2 text-on-primary shadow-sm active:scale-95 transition-all" onclick="handleBuyClick()" type="button">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span class="font-label-lg text-label-lg">Buy Now · S$ 148</span>
+</button>
+</div>
+</aside>
+</div>
+<!-- Micro-Interaction Scripts for Mobile Delight -->
+<script>
+  // Measurement unit toggle (CM to INCHES)
+  let currentUnit = 'cm';
+  const measurements = {
+    cm: { ptp: '58 cm', len: '66 cm', shd: '52 cm', slv: '63 cm' },
+    in: { ptp: '22.8 in', len: '26.0 in', shd: '20.5 in', slv: '24.8 in' }
+  };
+
+  function setMeasurementUnit(unit) {
+    currentUnit = unit;
+    const cmBtn = document.getElementById('unit-cm-btn');
+    const inBtn = document.getElementById('unit-in-btn');
+
+    if (unit === 'cm') {
+      cmBtn.className = 'px-3 py-1 rounded-full font-label-sm text-label-sm bg-primary text-on-primary shadow-sm transition-all';
+      inBtn.className = 'px-3 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all';
+    } else {
+      inBtn.className = 'px-3 py-1 rounded-full font-label-sm text-label-sm bg-primary text-on-primary shadow-sm transition-all';
+      cmBtn.className = 'px-3 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all';
+    }
+
+    document.getElementById('val-ptp').innerText = measurements[unit].ptp;
+    document.getElementById('val-len').innerText = measurements[unit].len;
+    document.getElementById('val-shd').innerText = measurements[unit].shd;
+    document.getElementById('val-slv').innerText = measurements[unit].slv;
+  }
+
+  // Interactive gallery photo switcher
+  function switchPhoto(index, altPrompt) {
+    const mainImg = document.getElementById('main-product-img');
+    mainImg.style.opacity = '0.4';
+    setTimeout(() => {
+      mainImg.setAttribute('data-alt', altPrompt);
+      mainImg.style.opacity = '1';
+    }, 150);
+
+    // Update dots indicator
+    for (let i = 0; i < 4; i++) {
+      const dot = document.getElementById('dot-' + i);
+      if (dot) {
+        if (i === index) {
+          dot.className = 'w-2 h-2 rounded-full bg-surface-container-lowest transition-all';
+        } else {
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-surface-container-lowest/40 transition-all';
+        }
+      }
+    }
+  }
+
+  // AI Diagnostic certificate toggle
+  function toggleCertificate() {
+    const content = document.getElementById('cert-content');
+    const icon = document.getElementById('cert-icon');
+    if (content.classList.contains('hidden')) {
+      content.classList.remove('hidden');
+      content.classList.add('flex');
+      icon.style.transform = 'rotate(180deg)';
+    } else {
+      content.classList.add('hidden');
+      content.classList.remove('flex');
+      icon.style.transform = 'rotate(0deg)';
+    }
+  }
+
+  // Conversion trigger feedback
+  function handleRentClick() {
+    const btn = event.currentTarget;
+    btn.innerHTML = `<span class="material-symbols-outlined text-[18px] animate-spin text-secondary">sync</span><span class="font-label-lg text-label-lg">Reserving...</span>`;
+    setTimeout(() => {
+      btn.innerHTML = `<span class="material-symbols-outlined text-[18px] text-primary">check</span><span class="font-label-lg text-label-lg">Dates Held!</span>`;
+    }, 600);
+  }
+
+  function handleBuyClick() {
+    const btn = event.currentTarget;
+    btn.innerHTML = `<span class="material-symbols-outlined text-[18px] animate-spin">sync</span><span class="font-label-lg text-label-lg">Securing Bag...</span>`;
+    setTimeout(() => {
+      btn.innerHTML = `<span class="material-symbols-outlined text-[18px]">shopping_bag</span><span class="font-label-lg text-label-lg">Added to Bag</span>`;
+    }, 600);
+  }
+</script></main><div style="position:fixed;bottom:72px;left:50%;transform:translateX(-50%);z-index:60;background:#654F6F;color:#fff;font:600 10px/1 Arial;padding:6px 10px;border-radius:999px;letter-spacing:.05em;opacity:.92;pointer-events:none">PROTOTYPE · SAMPLE DATA</div><script type="text/javascript">
+(function(d, t) {
+  var v = d.createElement(t), s = d.getElementsByTagName(t)[0];
+  v.onload = function() {
+    window.voiceflow.chat.load({
+      verify: { projectID: '6b1132450a79bc7af4e1baaf' },
+      url: 'https://general-runtime.voiceflow.com',
+      voice: { url: 'https://runtime-api.voiceflow.com' }
+    });
+  };
+  v.src = 'https://cdn.voiceflow.com/widget-next/bundle.mjs'; v.type = 'text/javascript'; s.parentNode.insertBefore(v, s);
+})(document, 'script');
+</script></body></html>
+
