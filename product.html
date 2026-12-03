@@ -14,7 +14,7 @@
 <div class="relative w-full aspect-[4/5] rounded-lg overflow-hidden bg-surface-container-low shadow-sm">
 <!-- Main Visual Viewport with Transition Support -->
 <div class="w-full h-full relative" id="gallery-viewport">
-<img class="w-full h-full object-cover transition-opacity duration-300" data-alt="High-resolution flat-lay of a curated vintage washed indigo selvedge denim Type-II jacket laid on natural concrete background. Natural directional gallery lighting highlights the subtle sun-faded patina, boxy cut, twin chest pleated pockets, and authentic copper hardware." id="main-product-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCr6ggY0nj1U9mjTpKy-qd9aHNc63XnisAjmo5u_NI6W5LzTIEX99swjZW-lIKkehFKNk6DlMqOFK3mRx78vs0tf6EG6pnOVsE2xxuXenXLPw3_QY_QwmJCWG-5vxKt-E5t2uw1MKst_fDIHHjTuL_5kBFdczdpbShA_rDUvZBHoA1fJhkpAqwJ44ETN9_4kI9VxsUOfpZjxj7wQUlLDaGG5LN_6n5Ih44wP2sGOb7R"/>
+<img alt="Washed denim jacket laid flat" class="w-full h-full object-cover transition-opacity duration-300" data-alt="High-resolution flat-lay of a curated vintage washed indigo selvedge denim Type-II jacket laid on natural concrete background. Natural directional gallery lighting highlights the subtle sun-faded patina, boxy cut, twin chest pleated pockets, and authentic copper hardware." id="main-product-img" loading="lazy" src="img/denim.jpg"/>
 </div>
 <!-- Floating Condition Pill Badge -->
 <div class="absolute top-3 left-3 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-lowest/95 backdrop-blur-md shadow-sm">
@@ -36,17 +36,17 @@
 </div>
 <!-- Thumbnails Gallery Strip (Macro Texture + Care Details) -->
 <div class="flex items-center gap-2 mt-3 overflow-x-auto pb-1" id="thumb-strip">
-<button aria-label="Front silhouette view" class="thumb-btn relative flex-shrink-0 w-16 h-16 rounded overflow-hidden bg-surface-container-low shadow-sm" onclick="switchPhoto(0, 'High-resolution flat-lay of a curated vintage washed indigo selvedge denim Type-II jacket laid on natural concrete background.')">
-<img class="w-full h-full object-cover" data-alt="Front view of the heavy washed denim jacket showing boxy silhouette and authentic wear patterns." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHPoPBSxEPMBIQNix3E-OXJjj-CkgcdImLoCU9FQxUjpiXHDLzTL2cU94YUONRGW3y4Y4WeBTo8EEaAHPOU_vlKAb7IU77wuwMd1YFFe1jxMlV0M_JLkiPy6D4L3V-pvwXYEIz58f5YLRG6KGSYdfzs_YGbxZ9Gy9Ids2hS7h0mao2My3DrHicvL_1sfLPVtL3Zl3-okiCw1XTD2CJbCvFh1EKtcpu9jNKre03VkYn"/>
+<button aria-label="Front silhouette view" class="thumb-btn relative flex-shrink-0 w-16 h-16 rounded overflow-hidden bg-surface-container-low shadow-sm" onclick="switchPhoto(0)">
+<img alt="Washed denim jacket laid flat" class="w-full h-full object-cover" data-alt="Front view of the heavy washed denim jacket showing boxy silhouette and authentic wear patterns." loading="lazy" src="img/denim.jpg"/>
 </button>
-<button aria-label="Button hardware close-up" class="thumb-btn relative flex-shrink-0 w-16 h-16 rounded overflow-hidden bg-surface-container-low opacity-70 hover:opacity-100 transition-opacity" onclick="switchPhoto(1, 'Extreme macro close-up of selvedge denim copper shank button with embossed archive radial design and natural oxidized greenish rim patina.')">
-<img class="w-full h-full object-cover" data-alt="Macro close-up of selvedge denim copper shank button with embossed archive radial design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABGfsFupfS4HL6wcPfi8ZhSTJ8NngnPbqzpONJouPKvWP-XvSTTd9Ntx4SJWhfuD8oSKCPaZGyw-HnZ2xBEJQOnb5bFA6xrM76ZKqhfmMBYOHAluioK8Dpp6LYKD0QBzWTvgEey8lZaFPIeVZp4zg4iDDbqpuIYJ3rb3brzfQqzuB7oA83v8w90DuAnQs2II0aYTLAXRWFZPHhgC1yBS9JyuRiGd-6jXCQ2kGXpl8z"/>
+<button aria-label="Button hardware close-up" class="thumb-btn relative flex-shrink-0 w-16 h-16 rounded overflow-hidden bg-surface-container-low opacity-70 hover:opacity-100 transition-opacity" onclick="switchPhoto(1)">
+<img alt="Close-up of a copper denim button" class="w-full h-full object-cover" data-alt="Macro close-up of selvedge denim copper shank button with embossed archive radial design." loading="lazy" src="img/hardware.jpg"/>
 </button>
-<button aria-label="Woven label macro view" class="thumb-btn relative flex-shrink-0 w-16 h-16 rounded overflow-hidden bg-surface-container-low opacity-70 hover:opacity-100 transition-opacity" onclick="switchPhoto(2, 'Detailed macro photograph of vintage woven woven neck label showing crisp serial typography, dense stitch hem, and authentic fabric composition badge.')">
-<img class="w-full h-full object-cover" data-alt="Detailed macro view of vintage woven neck label with crisp archive serial typography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuiXjOJT-msOtmg52sqNVJ-vSRZZUZEhKIXBX9k-PoiUbx23ZFj6OaWgGsPEmBPXgzf-7u981PMA89eq27pKmNefE51Or21rBdOKwxd5tSnmK3DgIVgUTHdiSptnjCXv665qXmvDx2Ael5VmJbdUERj4a35zaqe4N2jEyVBmqdIbSxTkyRAHAqj4U6DbsGq8GCnI6XoDOPZW6qVnFfJSHv2rPtIzprVpGdSQ8E-Iq8"/>
+<button aria-label="Woven label macro view" class="thumb-btn relative flex-shrink-0 w-16 h-16 rounded overflow-hidden bg-surface-container-low opacity-70 hover:opacity-100 transition-opacity" onclick="switchPhoto(2)">
+<img alt="Close-up of a neck label on denim" class="w-full h-full object-cover" data-alt="Detailed macro view of vintage woven neck label with crisp archive serial typography." loading="lazy" src="img/tag.jpg"/>
 </button>
-<button aria-label="Selvedge seam detail" class="thumb-btn relative flex-shrink-0 w-16 h-16 rounded overflow-hidden bg-surface-container-low opacity-70 hover:opacity-100 transition-opacity" onclick="switchPhoto(3, 'Macro view of the internal selvedge edge pink id ticker tape and neat double-chain stitching on 14.5oz ring-spun denim.')">
-<img class="w-full h-full object-cover" data-alt="Internal selvedge edge pink ID ticker tape and heavy stitch finish on raw hem denim." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBC2QVD0ulfyYkxX9YTHYErZfPHxtHI9ewXKwKwOJqrM9E3IQ437c5sRtdPuXAWA-R1ffC8NygI7fNNTqNfH8I68BQVP_kenivq4wccjH5Hp6TcEck1RvxQi43BBRvLRZsRkIT-Y-25dDuOsQYMnyyoTdPQqEyQ-78tFqkzf6er-pGZBoA7z4Ub4tNs3NGzOzO3L_L2K9aulP5Z6-V6F8Zn0pbQso9XTwS643fsJR98"/>
+<button aria-label="Selvedge seam detail" class="thumb-btn relative flex-shrink-0 w-16 h-16 rounded overflow-hidden bg-surface-container-low opacity-70 hover:opacity-100 transition-opacity" onclick="switchPhoto(3)">
+<img alt="Close-up of denim hem stitching" class="w-full h-full object-cover" data-alt="Internal selvedge edge pink ID ticker tape and heavy stitch finish on raw hem denim." loading="lazy" src="img/stitching.jpg"/>
 </button>
 </div>
 </section>
@@ -284,7 +284,7 @@ Buy
 <!-- Pairing Card 1 -->
 <div class="flex flex-col rounded bg-surface-container-low overflow-hidden group">
 <div class="relative w-full aspect-[4/5] bg-surface-container">
-<img class="w-full h-full object-cover" data-alt="Minimalist wide-leg pleated Japanese selvedge chino trousers in olive drab khaki laid flat on studio surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkjv7rHf1n2wRv1WGUtoTaXmE8WJ1Ip3cxeBKh_NNJY4jIdit5U8S-SPEi81j0I7B5AO8limLCjkBcMK64kGFneU7lKJkqvS6tB__2P7q4DJ97qG_8YPSXTzm6TlmOOI_JfozK6HcCIiDabxUAL5yilHCXc02h2-Jw4F3dXzJvyJDCMUejcl7nZt1vagIopGNklUbF3lQzApwQxTi5Y0UtzC7cufVkYIOgEr_GHOqB"/>
+<img alt="Olive cargo trousers laid flat" class="w-full h-full object-cover" data-alt="Minimalist wide-leg pleated Japanese selvedge chino trousers in olive drab khaki laid flat on studio surface." loading="lazy" src="img/cargo.jpg"/>
 <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-surface-container-lowest/90 font-label-sm text-[9px] text-on-surface">Rent S$ 18</span>
 </div>
 <div class="p-2.5 flex flex-col">
@@ -296,7 +296,7 @@ Buy
 <!-- Pairing Card 2 -->
 <div class="flex flex-col rounded bg-surface-container-low overflow-hidden group">
 <div class="relative w-full aspect-[4/5] bg-surface-container">
-<img class="w-full h-full object-cover" data-alt="Vintage cream suede low-profile minimalist sneaker flat lay on clean neutral backdrop showing authentic rubber gum sole." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkMl8Fu_sQHzbnluLYbwnnPtJiQpxLUAVTWzVhV5TtbxvPrxKP0knwEYH8M20CNgiqk1Tx7DR9xi0jc8fKZryKfTJpabgN-PkNb-DOT_SlTKKViz7B0mz8kL0YwtyaE_16mzkGu295056YhJQGmKbgl0f2ku7DfecqKBKM7jnCryDfJ2KOxijXzGv5JmnvvjH7-4Alm4k2SmIxOtdA4uJq7G45sLYDqmsIjQss3vlm"/>
+<img alt="Cream chunky sneakers with box and laces" class="w-full h-full object-cover" data-alt="Vintage cream suede low-profile minimalist sneaker flat lay on clean neutral backdrop showing authentic rubber gum sole." loading="lazy" src="img/sneakers.jpg"/>
 <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-surface-container-lowest/90 font-label-sm text-[9px] text-on-surface">Rent S$ 22</span>
 </div>
 <div class="p-2.5 flex flex-col">
@@ -310,7 +310,6 @@ Buy
 </section>
 <!-- FEATURE 4: GARMENT PROVENANCE & CIRCULAR IMPACT -->
 <section class="px-margin mt-space-lg">
-
 </section>
 <!-- STICKY BOTTOM CONVERSION BAR -->
 <aside class="fixed bottom-0 left-0 right-0 z-40 bg-surface-container-lowest/95 backdrop-blur-xl border-t-0 p-3 pb-safe shadow-[0_-4px_20px_rgba(26,34,25,0.06)]">
