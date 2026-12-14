@@ -395,7 +395,7 @@ footer{background:var(--g)}
 <!-- AI STYLIST -->
 <!-- AI PHOTO CHECK -->
 <div data-view="check" hidden>
-<div class="w head"><span class="mono">AI photo check</span><h1>Real or not?</h1><p>Upload a photo of a garment. Darulang looks for warning signs in the photo and the garment, and estimates its condition. Your photo stays on your device.</p></div>
+<div class="w head"><span class="mono">AI photo check</span><h1>Real or not?</h1><p>Upload a photo of a garment. Darulang looks for warning signs in the photo and the garment, and estimates its condition. An AI vision review adds a second opinion when you allow it.</p></div>
 <section><h2 class="sr">Upload a photo and see the report</h2><div class="w two2">
 <div class="box" id="cbox">
 <input type="file" id="cfile" accept="image/*" hidden><input type="file" id="ccam" accept="image/*" capture="environment" hidden>
@@ -404,7 +404,8 @@ footer{background:var(--g)}
 <label for="ckind">What are you checking?</label>
 <select id="ckind" class="sel"><option value="auto">Auto-detect</option><option value="top">Top (tee, jersey, hoodie)</option><option value="bottom">Bottoms</option><option value="shoe">Shoes</option><option value="other">Accessory or other</option></select>
 <div class="qnav"><button type="button" class="btn" id="crun" disabled>Run check</button><button type="button" class="btn out" id="ccamb">Take a photo</button><button type="button" class="btn out" id="cclr" hidden>Choose another</button></div>
-<p class="sub" style="margin-top:14px">Analysed in your browser, not uploaded. For the best result, lay the garment flat on a plain background that contrasts with its colour, in daylight, with the whole garment in view.</p>
+<label style="display:flex;gap:10px;align-items:flex-start;margin-top:12px;font:600 14px/1.4 var(--fb);cursor:pointer"><input type="checkbox" id="cai" checked style="margin-top:3px;width:18px;height:18px;flex:none"><span>Also run the AI vision review. This sends a reduced copy of your photo to an AI service (Claude by Anthropic) for one review. Darulang does not store it. Untick to keep your photo on your device.</span></label>
+<p class="sub" style="margin-top:14px">The browser check always runs on your device. For the best result, lay the garment flat on a plain background that contrasts with its colour, in daylight, with the whole garment in view.</p>
 <div id="chist"></div>
 </div>
 <div id="cres"><div class="emb">Your report will appear here.</div></div>
@@ -939,17 +940,33 @@ function ckRender2(R,out){
  var tp=el("div","rep");tp.appendChild(el("h3","","What to do next"));var tl=el("ul","");R.tips.slice(0,6).forEach(function(x){tl.appendChild(el("li","",x))});tp.appendChild(tl);
  var ac=el("div","btns");var cp=el("button","btn out","Copy summary");cp.type="button";cp.onclick=function(){var tx2="Darulang AI photo check\nResult: "+V[0]+(R.weak?"":" (score "+R.auth+"/100, evidence "+R.strength.toLowerCase()+")\nCondition: "+R.grade+" ("+R.cond+"/100)")+"\n"+R.checks.filter(function(c){return c.st!=="na"}).map(function(c){return "- "+c.name+": "+c.val+" ["+c.st+"]"}).join("\n")+"\nPrototype check: a guide, not a guarantee of authenticity.";try{navigator.clipboard.writeText(tx2).then(function(){cp.textContent="Copied ✓"},function(){cp.textContent="Copy not allowed"})}catch(e){cp.textContent="Copy not allowed"}};
  var an=el("button","btn","Check another photo");an.type="button";an.onclick=function(){ckReset();window.scrollTo(0,0)};ac.append(an,cp);tp.appendChild(ac);out.appendChild(tp);
- out.appendChild(el("p","sub","Prototype check. It looks for warning signs in the photo and the garment and estimates condition. It cannot confirm a brand is genuine: that needs a trained model and a human review. Your photo is analysed in your browser and is not uploaded."));
+ out.appendChild(el("p","sub","Prototype check. It looks for warning signs in the photo and the garment and estimates condition. It cannot confirm a brand is genuine: that needs a trained model and a human review. The browser check runs on your device. If you ticked the AI vision review, a reduced copy of the photo was sent to an AI service for that review only."));
  if(!R.weak){var t=document.createElement("canvas");t.width=56;t.height=Math.round(56*R.H/R.W);t.getContext("2d").drawImage(R.cv,0,0,t.width,t.height);CK.hist.unshift({th:t.toDataURL("image/jpeg",.7),sc:R.auth,gr:R.grade});CK.hist=CK.hist.slice(0,4);
   $("chist").innerHTML="<span class='mono' style='margin-top:18px'>Earlier checks this visit</span>"+CK.hist.map(function(h){return "<div class='hrow'><img src='"+h.th+"' alt='Earlier checked photo' width='56'><span>Score "+h.sc+" · "+h.gr+"</span></div>"}).join("")}
  out.scrollIntoView({behavior:"smooth",block:"start"})}
+
+/* ===== AI VISION REVIEW (optional): calls /api/photocheck on Vercel; falls back silently to the browser check ===== */
+function ckShrink(f){return new Promise(function(ok,no){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){var m=1024,w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,m/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.82))};im.onerror=function(){URL.revokeObjectURL(u);no()};im.src=u})}
+function ckAIBox(out){var box=el("div","rep");box.id="caibox";var ref=out.children[1]||null;out.insertBefore(box,ref);return box}
+async function ckAI(out){
+ var box=ckAIBox(out);box.appendChild(el("h3","","AI vision review"));box.appendChild(el("p","sub","Asking the AI to look at your photo…"));
+ var data;try{var img=await ckShrink(CK.file);var r=await fetch("/api/photocheck",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({image:img,kind:$("ckind").value})});
+  if(!r.ok){var e0={};try{e0=await r.json()}catch(x){}throw new Error(e0.error||("http_"+r.status))}data=await r.json();if(!data||!data.review)throw new Error("empty")}
+ catch(e){box.innerHTML="";box.appendChild(el("h3","","AI vision review"));var why=String(e&&e.message||"");box.appendChild(el("p","sub",why==="not_configured"||/^http_(404|405|503)$/.test(why)?"The AI review is not switched on for this site yet, so this report uses the browser check only.":why==="rate_limited"||why==="busy"?"The AI review is busy right now. Try again in a little while. The browser check below still works.":"The AI review could not run this time. The browser check below still works."));return}
+ var v=data.review,T={consistent:"Looks consistent",inconclusive:"Needs a closer look",concerns:"Concerns found",cant_judge:"Can’t judge this photo"};
+ box.innerHTML="";box.appendChild(el("span","mono","AI vision review · Claude"));box.appendChild(el("h3","",T[v.verdict]||"Needs a closer look"));
+ if(v.summary)box.appendChild(el("p","",v.summary));
+ box.appendChild(el("span","sub","Item: "+(v.garment||"not clear")+" · Condition: "+v.condition_grade+" · Photo quality: "+v.photo_quality+" · Confidence: "+v.confidence));
+ function sec(t,items,cls,mark){if(!items.length)return;box.appendChild(el("span","mono",t));items.forEach(function(x){var d=el("div","sig"+cls);d.appendChild(el("b","m",mark));d.appendChild(el("p","",x));box.appendChild(d)})}
+ sec("Signs that look right",v.positives,"","✓");sec("Condition notes",v.condition_notes,"","–");sec("Things that do not add up",v.red_flags," w","!");sec("Ask the seller for",v.ask_seller_for,"","→");
+ box.appendChild(el("p","sub","An AI opinion from one photo. It cannot confirm a brand is genuine, and it can be wrong. Use it as a guide and ask the seller for more photos."))}
 $("crun").onclick=async function(){
  if(!CK.file)return;var btn=$("crun");btn.disabled=true;var out=$("cres");out.innerHTML="";
  var ol=el("ol","steps2");CKS.forEach(function(s){var li=el("li","");li.append(el("span","d","·"),el("span","",s));ol.appendChild(li)});out.appendChild(ol);
  var L=ol.children,cur=-1;function stage(n){if(cur>=0){L[cur].className="ok";L[cur].firstChild.textContent="✓"}cur=n;if(n<L.length){L[n].className="run";L[n].firstChild.textContent="…"}}
  var R;try{R=await ckAnalyse(CK.file,$("ckind").value,stage)}catch(e){out.innerHTML="";out.appendChild(el("div","emb","We could not read that image. Try a JPG or PNG photo."));btn.disabled=false;return}
  for(var i=0;i<L.length;i++){L[i].className="ok";L[i].firstChild.textContent="✓"}
- await ckTick();ckRender2(R,out);btn.disabled=false};
+ await ckTick();ckRender2(R,out);btn.disabled=false;if($("cai")&&$("cai").checked&&!R.weak)ckAI(out)};
 
 /* ===== WELCOME POP-UP: shows once, on a visitor's first visit (remembered in localStorage) ===== */
 var WK="darulang_welcome_seen",wd=$("welcome");
