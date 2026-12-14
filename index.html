@@ -523,7 +523,7 @@ var CHATBOT_IFRAME_URL="";  /* option 1: Chatbase iframe link (the src="..." val
 var CHATBOT_BUBBLE=true;   /* option 2: set true if you paste Chatbase's bubble <script> before </body> (hides our Chat button) */
 var FORM_ENDPOINT="/api/signup";  /* Vercel serverless function (api/signup.js). Or paste any form service URL */
 var IMGS={};
-var IMG_DIR="";   /* after adding photos, set to "images/" (files named p1.jpg ... p44.jpg, hero.jpg, f1.jpg, f2.jpg, f3.jpg) */
+var IMG_DIR="./";   /* after adding photos, set to "images/" (files named p1.jpg ... p44.jpg, hero.jpg, f1.jpg, f2.jpg, f3.jpg) */
 var IMG_EXT=".jpg";                /* photos as data URIs keyed by item id (p1..p8): replaces the illustrations */
 
 /* ===== CATALOG (sample listings, demonstration prices) ===== */
@@ -633,8 +633,8 @@ function toShop(){go("#shop")}
 /* ===== COLLAGES, STEPS ===== */
 function collage(host,ids,st){host.innerHTML=ids.map(function(id,n){var i=byId(id);return '<div class="c c'+(n+1)+'">'+pic(i,n)+(st&&st[n]?'<span class="stk '+st[n][1]+'">'+st[n][0]+'</span>':'')+'</div>'}).join("")}
 collage($("collage"),["p2","p1","p4"],[["Size L · Like new",""],["S$24.90","r"],["Good · Size L","g"]]);collage($("abtcol"),["p3","p6","p8"],[["Re-wear","g"],["Re-use","r"],["Re-peat",""]]);
-if(imgSrc("hero")){$("collage").innerHTML='<div class="c" style="left:0;top:0;width:90%;height:100%;transform:rotate(-2deg)"><span class="pic"><img src="'+imgSrc("hero")+'" alt="Model wearing preloved streetwear"></span></div>'}
-[["f1","p22"],["f2","p29"],["f3","p34"]].forEach(function(f,n){var i=byId(f[1]),s=imgSrc(f[0]);$(f[0]).innerHTML=s?'<span class="pic t'+(n+1)+'"><img src="'+s+'" alt="'+["Preloved streetwear laid out ready to wear","A garment tag showing size and condition","Preloved clothes being worn again"][n]+'" loading="lazy"></span>':pic(i,n)});
+if(imgSrc("hero")){$("collage").innerHTML='<div class="c" style="left:0;top:0;width:90%;height:100%;transform:rotate(-2deg)"><span class="pic"><img src="'+imgSrc("hero")+'" alt="Folded preloved streetwear stacked on a shelf"></span></div>'}
+[["f1","p22"],["f2","p29"],["f3","p34"]].forEach(function(f,n){var i=byId(f[1]),s=imgSrc(f[0]);$(f[0]).innerHTML=s?'<span class="pic t'+(n+1)+'"><img src="'+s+'" alt="'+["Preloved streetwear laid out ready to wear","A garment tag showing size and condition","Close-up of denim stitching on a preloved pair of jeans"][n]+'" loading="lazy"></span>':pic(i,n)});
 
 
 document.querySelectorAll(".sechead,.aic,.st4 a,.rs div,.abt>div,.stp,.chatgrid>*,.two2>*,.form").forEach(function(e,i){e.classList.add("rv");e.style.setProperty("--d",(i%4)*.08+"s")});reveal();
