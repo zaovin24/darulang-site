@@ -1,7 +1,10 @@
 // Vercel serverless function: POST /api/signup
-// Saves the sign-up to a Brevo contact list and, optionally, emails you the message.
-// Set in Vercel > Settings > Environment Variables, then redeploy:
-//   BREVO_API_KEY (required), BREVO_LIST_ID (required), NOTIFY_EMAIL (optional), SENDER_EMAIL (optional)
+// Saves the sign-up to a Brevo contact list (Task 1 plan: Brevo for emails) and, optionally, emails you the message.
+// Set these in Vercel > Project > Settings > Environment Variables, then redeploy:
+//   BREVO_API_KEY   (required)  your Brevo API key
+//   BREVO_LIST_ID   (required)  the number of your Brevo contact list
+//   NOTIFY_EMAIL    (optional)  where to send the website message
+//   SENDER_EMAIL    (optional)  a sender address verified in Brevo (needed for NOTIFY_EMAIL)
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -34,3 +37,14 @@ module.exports = async function handler(req, res) {
         method: "POST",
         headers,
         body: JSON.stringify({
+          sender: { email: process.env.SENDER_EMAIL, name: "Darulang website" },
+          to: [{ email: process.env.NOTIFY_EMAIL }],
+          replyTo: { email, name: name || email },
+          subject: "New Darulang website message from " + (name || email),
+          textContent: message
+        })
+      });
+    } catch (e) { /* the sign-up is already saved; ignore email errors */ }
+  }
+  return res.status(200).json({ ok: true });
+};
