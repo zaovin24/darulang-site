@@ -16,8 +16,8 @@ module.exports = async function handler(req, res) {
   if (!/^\S+@\S+\.\S+$/.test(email)) return res.status(400).json({ error: "Invalid email" });
   if (b.marketing_consent !== true) return res.status(400).json({ error: "Marketing consent is required" });
 
-  const key = process.env.BREVO_API_KEY;
-  const listId = Number(process.env.BREVO_LIST_ID);
+  const key = String(process.env.BREVO_API_KEY || "").trim();
+  const listId = Number(String(process.env.BREVO_LIST_ID || "").replace(/\D/g, ""));
   if (!key || !listId) return res.status(500).json({ error: "Sign-up service is not configured" });
 
   const headers = { "api-key": key, "content-type": "application/json", accept: "application/json" };
@@ -34,14 +34,3 @@ module.exports = async function handler(req, res) {
         method: "POST",
         headers,
         body: JSON.stringify({
-          sender: { email: process.env.SENDER_EMAIL, name: "Darulang website" },
-          to: [{ email: process.env.NOTIFY_EMAIL }],
-          replyTo: { email, name: name || email },
-          subject: "New Darulang website message from " + (name || email),
-          textContent: message
-        })
-      });
-    } catch (e) { /* the sign-up is already saved */ }
-  }
-  return res.status(200).json({ ok: true });
-};
