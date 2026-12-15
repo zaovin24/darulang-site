@@ -29,7 +29,12 @@ module.exports = async function handler(req, res) {
     headers,
     body: JSON.stringify({ email, attributes: name ? { FIRSTNAME: name } : undefined, listIds: [listId], updateEnabled: true })
   });
-  if (!r.ok && r.status !== 204) return res.status(502).json({ error: "Could not save the sign-up" });
+  if (!r.ok && r.status !== 204) {
+    let detail = {};
+    try { detail = await r.json(); } catch (e) {}
+    console.error("Brevo contacts error", r.status, detail.code, detail.message);
+    return res.status(502).json({ error: "Could not save the sign-up", brevo_status: r.status, brevo_code: detail.code || null, brevo_message: detail.message || null });
+  }
 
   if (message && process.env.NOTIFY_EMAIL && process.env.SENDER_EMAIL) {
     try {
